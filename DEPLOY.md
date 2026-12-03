@@ -11,3 +11,9 @@
 ## Login (production decision, 2026-12-02)
 No public sign-up, but login IS required before real use. A public no-login link would let anyone who gets the URL see and edit every customer's name and measurements, that is not production-grade.
 Plan: Supabase Auth email logins, accounts created/invited by Mehar only (no sign-up button in the app). Role comes from the account: US accounts see the US Studio view, India tailor accounts see the India Atelier view. Replace the open "team access" RLS policies in supabase-schema.sql with authenticated-only policies before going live with real customers.
+
+## Roles and orders screen (approved 2026-12-02)
+- Admin (Mehar): creates every account, no public sign up. Can do everything.
+- US tailor / staff: write access. Create and edit orders and measurements (inches view).
+- India tailor: read access to measurements (cm view), plus commenting, plus updating order status. No editing measurements.
+- Orders screen for everyone: all orders in one list with customer, style, current status, and last update. Status flow: New, Measurements confirmed, In production, Quality check, Shipped from India, Received in US, Alterations, Delivered.

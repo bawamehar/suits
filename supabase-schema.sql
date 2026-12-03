@@ -4,6 +4,7 @@ create table if not exists orders (
   customer_name text not null,
   style_notes text default '',
   measurements jsonb not null default '{}'::jsonb, -- values in INCHES as entered in the US view
+  status text not null default 'New' check (status in ('New','Measurements confirmed','In production','Quality check','Shipped from India','Received in US','Alterations','Delivered')),
   created_at timestamptz default now()
 );
 create table if not exists comments (
