@@ -1,14 +1,59 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Suit Measurements, US / India</title>
-<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px}input,textarea{width:100%;padding:8px;margin:4px 0 10px}button{padding:9px 16px;cursor:pointer}.row{display:grid;grid-template-columns:1fr 110px 110px;gap:8px;align-items:center}.card{border:1px solid #ccc;border-radius:10px;padding:14px;margin:12px 0}.badge{font-size:12px;border:1px solid #999;border-radius:99px;padding:2px 8px}</style>
-</head><body>
-<h1>Suit Measurements</h1>
-<p><button id="usBtn">US Studio view (inches)</button> <button id="inBtn">India Atelier view (cm)</button></p>
-<div class="card"><h3>New order</h3>
-<input id="cust" placeholder="Customer name"><textarea id="style" placeholder="Style notes: 2-piece, double-breasted, etc."></textarea>
-<div id="fields"></div><button id="save">Save order</button><p id="msg"></p></div>
-<div id="orders"></div>
+<style>
+:root{--navy:#14213d;--gold:#c9a227;--bg:#f6f4ef;--card:#ffffff;--line:#ddd6c4;--text:#1c2430;--muted:#6b7280;--ok:#166534;--bad:#b91c1c}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);margin:0}
+header{background:var(--navy);color:#fff;padding:22px 16px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:26px;letter-spacing:.2px}header p{margin:4px 0 0;color:#d8dee9;font-size:14px}
+main{max-width:900px;margin:22px auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(20,33,61,.06)}
+button{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font-size:15px}
+button.gold{background:var(--gold);color:#14213d;font-weight:600}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+button.active{background:var(--gold);color:#14213d;font-weight:700;border:1px solid var(--gold)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{width:100%;padding:9px 10px;margin:4px 0 10px;border:1px solid #c9c2ae;border-radius:8px;font-size:15px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 120px 110px;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #f0ead8}
+.row:last-child{border-bottom:0}.cm{color:var(--muted);font-size:14px}
+.badge{display:inline-block;font-size:12px;border:1px solid var(--gold);color:#7a5c00;background:#fdf6dd;border-radius:99px;padding:2px 9px;margin-right:6px}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:#e8edf5;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 18px;margin:10px 0}
+.grid div{font-size:14px}.grid b{color:var(--navy)}
+.msg{min-height:20px;font-size:14px}.err{color:var(--bad)}.good{color:var(--ok)}
+.hidden{display:none}
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+label{font-size:14px;font-weight:600;color:var(--navy)}
+.small{font-size:13px;color:var(--muted)}
+.comment{border-top:1px solid #f0ead8;padding:8px 0}
+</style></head><body>
+<header><div class="wrap"><div><h1>Suit Measurements</h1><p>US Studio in inches. India Atelier in centimetres. One shared order list.</p></div><div id="userBox" class="hidden"><span id="userInfo" class="small" style="color:#d8dee9"></span> <button id="signOut" class="gold">Sign out</button></div></div></header>
+<main>
+<div id="loginCard" class="card hidden">
+<h3 style="margin-top:0">Log in</h3>
+<p class="small">Accounts are created by the admin only. There is no sign up here.</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button id="loginBtn" class="gold">Log in</button>
+<p id="loginMsg" class="msg"></p>
+</div>
+<div id="app" class="hidden">
+<div class="toggle">
+<button id="usBtn">US Studio view (inches)</button>
+<button id="inBtn">India Atelier view (cm)</button>
+<button id="ordersBtn" class="ghost">Order status</button>
+</div>
+<p id="viewNote" class="small"></p>
+<div id="newOrder" class="card"><h3 style="margin-top:0">New order</h3>
+<label>Customer name</label><input id="cust" placeholder="Customer name">
+<label>Style notes</label><textarea id="style" placeholder="Style notes: 2-piece, double-breasted, etc."></textarea>
+<div id="fields"></div>
+<button id="save" class="gold" style="margin-top:12px">Save order</button><p id="msg" class="msg"></p></div>
+<div id="ordersSection"><h3>Orders</h3><div id="orders"></div></div>
+</div>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script><script src="app.js"></script>
 </body></html>
