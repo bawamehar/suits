@@ -21,3 +21,7 @@ alter table orders enable row level security;
 alter table comments enable row level security;
 create policy "team access" on orders for all using (true) with check (true);
 create policy "team access" on comments for all using (true) with check (true);
+-- Tables created in the SQL Editor are not exposed to the API automatically.
+-- These grants let the app's publishable (anon) key and logged in users use them.
+grant select, insert, update, delete on public.orders to anon, authenticated;
+grant select, insert, update, delete on public.comments to anon, authenticated;
