@@ -1,4 +1,4 @@
--- Suits measurement app — run this once in Supabase: SQL Editor > New query > Run
+-- Suits measurement app, run this once in Supabase: SQL Editor > New query > Run
 create table if not exists orders (
   id uuid primary key default gen_random_uuid(),
   customer_name text not null,
