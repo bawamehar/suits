@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suit Measurements — US / India</title>
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px}input,textarea{width:100%;padding:8px;margin:4px 0 10px}button{padding:9px 16px;cursor:pointer}.row{display:grid;grid-template-columns:1fr 110px 110px;gap:8px;align-items:center}.card{border:1px solid #ccc;border-radius:10px;padding:14px;margin:12px 0}.badge{font-size:12px;border:1px solid #999;border-radius:99px;padding:2px 8px}</style>
+</head><body>
+<h1>Suit Measurements</h1>
+<p><button id="usBtn">US Studio view (inches)</button> <button id="inBtn">India Atelier view (cm)</button></p>
+<div class="card"><h3>New order</h3>
+<input id="cust" placeholder="Customer name"><textarea id="style" placeholder="Style notes: 2-piece, double-breasted, etc."></textarea>
+<div id="fields"></div><button id="save">Save order</button><p id="msg"></p></div>
+<div id="orders"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
