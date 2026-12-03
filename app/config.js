@@ -1,1 +1,7 @@
-Ly8gU3VpdHMgbWVhc3VyZW1lbnQgYXBwIGNvbmZpZy4KLy8gVGhlc2UgYXJlIHRoZSBwdWJsaWMgdmFsdWVzIGZvciB0aGUgYnJvd3NlcjogUHJvamVjdCBVUkwgYW5kIHB1Ymxpc2hhYmxlIGtleS4KLy8gTmV2ZXIgcHV0IHRoZSBzZWNyZXQga2V5IG9yIGRhdGFiYXNlIHBhc3N3b3JkIGhlcmUuCndpbmRvdy5TVUlUU19DT05GSUcgPSB7CiAgU1VQQUJBU0VfVVJMOiAiaHR0cHM6Ly9oZmd5Y2F2ZndubWVmbm9jcHFmci5zdXBhYmFzZS5jbyIsCiAgU1VQQUJBU0VfQU5PTl9LRVk6ICJzYl9wdWJsaXNoYWJsZV94Mnc3TGJtbVAwUUxzcF94RHdOSVZBX3FxWU81VkpoIgp9Owo=
+// Suits measurement app config.
+// These are the public values for the browser: Project URL and publishable key.
+// Never put the secret key or database password here.
+window.SUITS_CONFIG = {
+  SUPABASE_URL: "https://hfgycavfwnmefnocpqfr.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_x2w7LbmmP0QLsp_xDwNIVA_qqYO5VJh"
+};
